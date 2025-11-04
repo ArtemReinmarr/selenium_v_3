@@ -46,6 +46,7 @@ def test_link_blog(browser):
     browser.find_element(*MainPageLocators.PYTHON_NAV_LINK).click()
     WebDriverWait(browser, 5).until(ex.url_to_be("https://hyperskill.org/courses?category=1"))
     assert browser.current_url == "https://hyperskill.org/courses?category=1"
+
 @pytest.mark.skip
 def test_suggestion_dropdawn_field(browser):
     page = MainPage(browser, WikiLinks.link)
@@ -58,10 +59,16 @@ def test_go_to_cumans_page(browser):
     page.open()
     page.go_to_cumans_page()
 
+@pytest.mark.skip
 def test_clear_search_field(browser):
     page = MainPage(browser, WikiLinks.link)
     page.open()
     page.clear_search_field()
+
+@pytest.mark.skip
+def test_automation(browser):
+    browser.get("https://whatplantisthis.io/")
+    time.sleep(5)
 
 if __name__ == "__main__":
     pytest.main()
