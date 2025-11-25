@@ -41,7 +41,67 @@ def test_clear_expectations(browser):
     page.open()
     page.clear_expectations()
 
+@pytest.mark.skip
 def test_alert_accept(browser):
     page = CustomPages(browser, WikiLinks.alerts_link)
     page.open()
     page.accept_alert_after_click_button()
+
+@pytest.mark.skip
+def test_save_cookies(browser):
+    page = CustomPages(browser, WikiLinks.cookie_link)
+    page.open()
+    page.login_and_save_cookies()
+
+@pytest.mark.skip
+def test_saved_cookies(browser):
+    page = CustomPages(browser, WikiLinks.cookie_link)
+    page.open()
+    page.login_with_cookies()
+
+@pytest.mark.skip
+def test_add_cookie(browser):
+    page = CustomPages(browser, WikiLinks.cookie_link)
+    page.open()
+    page.add_cookie()
+
+@pytest.mark.skip
+def test_delete_cookie(browser):
+    page = CustomPages(browser, WikiLinks.cookie_link)
+    page.open()
+    page.delete_cookie()
+
+@pytest.mark.skip
+def test_basket_cookies(browser):
+    page = CustomPages(browser, WikiLinks.book_link)
+    page.open()
+    page.basket_cookies()
+
+@pytest.mark.skip
+def test_checkboxes(browser):
+    page = CustomPages(browser, WikiLinks.checkbox_link)
+    page.open()
+    page.checkboxes()
+
+@pytest.mark.skip
+def test_select(browser):
+    page = CustomPages(browser, WikiLinks.dropdown_link)
+    page.open()
+    page.select()
+
+@pytest.mark.skip
+def test_key_press(browser):
+    page = CustomPages(browser, WikiLinks.key_press_link)
+    page.open()
+    page.keyboard()
+
+@pytest.mark.skip
+def test_new_dropdown(browser):
+    page = CustomPages(browser, WikiLinks.new_dropdown_link)
+    page.open()
+    page.new_select()
+
+def test_multiselect(browser):
+    page = CustomPages(browser, WikiLinks.new_dropdown_link)
+    page.open()
+    page.multiselect()

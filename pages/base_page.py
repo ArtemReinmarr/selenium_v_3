@@ -17,8 +17,9 @@ class BasePage():
 
     def is_element_present(self, by, locator):
         try:
+            WebDriverWait(self.browser, timeout=4).until(ex.visibility_of_element_located((by, locator))) 
             self.browser.find_element(by, locator)
-        except NoSuchElementException:
+        except (NoSuchElementException, TimeoutException):
             return False
         return True  
 
@@ -88,3 +89,7 @@ class BasePage():
         alert.send_keys("Privet lunatikam!")
         alert.accept()
         
+    def click_to_element(self, by, locator):
+        self.browser.find_element(by, locator).click()
+
+    
